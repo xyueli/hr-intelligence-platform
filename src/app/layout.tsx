@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_SC } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
 const inter = Inter({
@@ -18,7 +20,7 @@ const notoSansSc = Noto_Sans_SC({
 export const metadata: Metadata = {
   title: "HR Intelligence — Unified AI HR Platform",
   description:
-    "Desktop-first enterprise HR platform baseline with Employee Portal, HR Workspace, and Executive Dashboard.",
+    "Desktop-first enterprise HR platform baseline with HIDS V1.0 design system and reusable UI components.",
 };
 
 export default function RootLayout({
@@ -28,7 +30,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${notoSansSc.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col bg-background text-foreground">{children}</body>
+      <body className="min-h-full flex flex-col bg-background text-foreground">
+        <TooltipProvider delay={200}>
+          {children}
+          <Toaster position="top-right" richColors={false} />
+        </TooltipProvider>
+      </body>
     </html>
   );
 }
