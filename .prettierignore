@@ -1,0 +1,5 @@
+.next/
+node_modules/
+coverage/
+pnpm-lock.yaml
+HR_Agent_Antigravity_Development_Brief_V1.0.md
