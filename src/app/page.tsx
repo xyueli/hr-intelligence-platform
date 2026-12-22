@@ -1,78 +1,80 @@
-import { CheckCircle2, Layers, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRightIcon, CheckCircle2, Layers, PaletteIcon, ShieldCheck } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export default function Home() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-4 py-12 sm:px-8">
-      <Card className="border border-border bg-card shadow-xs">
+      <Card>
         <CardHeader className="gap-3 border-b border-border pb-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-primary-light text-primary">
-              Milestone 0 Baseline
-            </Badge>
+            <Badge variant="secondary">Stage 1 — Design System Ready</Badge>
             <Badge variant="outline">HIDS V1.0</Badge>
           </div>
           <CardTitle>
-            <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
-              HR Intelligence — Unified AI HR Platform
-            </h1>
+            <h1 className="hids-h1 text-text-primary">HR Intelligence — Unified AI HR Platform</h1>
           </CardTitle>
-          <CardDescription className="text-sm text-text-secondary">
-            Repository initialized with Next.js App Router, strict TypeScript, Tailwind CSS,
-            shadcn/ui, HIDS design tokens, and baseline documentation.
+          <CardDescription>
+            HIDS V1.0 centralized tokens, typography, and interactive base UI components are ready
+            for inspection before building the multi-workspace application shell.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="grid gap-4 pt-6 sm:grid-cols-3">
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
+        <CardContent className="grid gap-4 pt-2 sm:grid-cols-3">
+          <div className="rounded-md border border-border bg-surface-muted p-4">
             <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
               <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
-              <span>Design System</span>
+              <span>Design Tokens</span>
             </div>
-            <p className="text-xs text-text-secondary">
-              Centralized light-mode CSS tokens, Inter &amp; Noto Sans SC typography, and shadcn/ui
-              primitives.
+            <p className="hids-caption text-text-secondary">
+              Centralized light-mode palette, Inter &amp; Noto Sans SC, spacing, radius, and
+              shadows.
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
+          <div className="rounded-md border border-border bg-surface-muted p-4">
             <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
               <Layers className="size-4 text-primary" aria-hidden="true" />
-              <span>Modular Structure</span>
+              <span>UI Component Kit</span>
             </div>
-            <p className="text-xs text-text-secondary">
-              Prepared workspace directories for shared shell, L1–L5 modules, services, mocks, and
-              tests.
+            <p className="hids-caption text-text-secondary">
+              Buttons, Form Controls, KPI Cards, Badges, DataTable, Dialog, Drawer, Tabs &amp;
+              Toasts.
             </p>
           </div>
 
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
+          <div className="rounded-md border border-border bg-surface-muted p-4">
             <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
               <ShieldCheck className="size-4 text-ai-accent" aria-hidden="true" />
-              <span>Scope Guardrails</span>
+              <span>Stage 1 Scope</span>
             </div>
-            <p className="text-xs text-text-secondary">
-              Starter shell only. Business workspaces and mock data begin in Milestones 1 and 2.
+            <p className="hids-caption text-text-secondary">
+              Design System &amp; Preview only. Business workspaces begin in the next stage.
             </p>
           </div>
         </CardContent>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 pt-4">
-          <span className="text-xs text-text-muted">
-            Next milestone: Milestone 1 — Design System &amp; Shared Application Shell
+        <CardFooter className="flex flex-wrap items-center justify-between gap-3">
+          <span className="hids-caption text-text-muted">
+            Inspect all component states at /design-system
           </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled
-            title="Available from Milestone 1"
+          <Link
+            href="/design-system"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-3.5 text-sm font-medium text-primary-foreground shadow-xs transition-colors hover:bg-primary-hover"
           >
-            Workspaces Coming in Milestone 1
-          </Button>
-        </div>
+            <PaletteIcon className="size-4" aria-hidden="true" />
+            <span>Open Design System Preview</span>
+            <ArrowRightIcon className="size-4" aria-hidden="true" />
+          </Link>
+        </CardFooter>
       </Card>
     </main>
   );

@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 0 (`Repository Inspection & Project Initialization`) — starter foundation, design system tokens, documentation baseline, and verification scripts.
+> **Current Status:** Stage 1 (`HIDS Design System V1.0`) — centralized design tokens, base UI component kit, and interactive `/design-system` preview (no business pages or mock data yet).
 
 ## Product Overview
 

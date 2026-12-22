@@ -5,12 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-describe("Milestone 0 baseline", () => {
+describe("Stage 1 platform baseline", () => {
   it("merges Tailwind classes via cn helper", () => {
     expect(cn("px-2 py-1", "px-4")).toBe("py-1 px-4");
   });
 
-  it("renders starter page with platform heading and Milestone 0 badge", () => {
+  it("renders starter page with HIDS badge and Design System link", () => {
     render(<Home />);
 
     expect(
@@ -19,8 +19,11 @@ describe("Milestone 0 baseline", () => {
         name: "HR Intelligence — Unified AI HR Platform",
       })
     ).toBeInTheDocument();
-    expect(screen.getByText("Milestone 0 Baseline")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Workspaces Coming in Milestone 1" })).toBeDisabled();
+    expect(screen.getByText("Stage 1 — Design System Ready")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open Design System Preview/i })).toHaveAttribute(
+      "href",
+      "/design-system"
+    );
   });
 
   it("renders base shadcn/ui primitives", () => {
