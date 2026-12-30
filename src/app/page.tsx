@@ -1,78 +1,106 @@
-import { CheckCircle2, Layers, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { ArrowRightIcon, BriefcaseIcon, PaletteIcon, TrendingUpIcon, UserIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+
+const workspaceCards = [
+  {
+    role: "Employee Portal",
+    href: "/employee",
+    badge: "8 Routes",
+    icon: UserIcon,
+    description:
+      "Self-service workspace for personal profile, leave, payroll summaries, HR services, learning, requests, and company knowledge.",
+  },
+  {
+    role: "HR Workspace",
+    href: "/hr",
+    badge: "14 Routes · L1–L5",
+    icon: BriefcaseIcon,
+    description:
+      "Operational command center covering Employee Management, 6-page Recruitment flow, HR Operations, Talent, Analytics, Task Center, and Knowledge Base.",
+  },
+  {
+    role: "Executive Dashboard",
+    href: "/executive",
+    badge: "8 Routes · Aggregate-First",
+    icon: TrendingUpIcon,
+    description:
+      "Aggregate-first workforce analytics, talent acquisition, skills readiness, culture, labor cost, strategic planning, and board reports.",
+  },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-screen w-full max-w-4xl flex-col justify-center px-4 py-12 sm:px-8">
-      <Card className="border border-border bg-card shadow-xs">
+    <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4 py-12 sm:px-8">
+      <Card>
         <CardHeader className="gap-3 border-b border-border pb-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-primary-light text-primary">
-              Milestone 0 Baseline
-            </Badge>
+            <Badge variant="secondary">Stage 2 — Application Shell Ready</Badge>
             <Badge variant="outline">HIDS V1.0</Badge>
           </div>
           <CardTitle>
-            <h1 className="text-2xl font-semibold tracking-tight text-text-primary">
-              HR Intelligence — Unified AI HR Platform
-            </h1>
+            <h1 className="hids-h1 text-text-primary">HR Intelligence — Unified AI HR Platform</h1>
           </CardTitle>
-          <CardDescription className="text-sm text-text-secondary">
-            Repository initialized with Next.js App Router, strict TypeScript, Tailwind CSS,
-            shadcn/ui, HIDS design tokens, and baseline documentation.
+          <CardDescription>
+            Select one of the three role-based demo workspaces below to explore the shared
+            application shell, navigation menus, role switcher, notifications, and contextual AI
+            Assistant drawer.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="grid gap-4 pt-6 sm:grid-cols-3">
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
-              <CheckCircle2 className="size-4 text-success" aria-hidden="true" />
-              <span>Design System</span>
-            </div>
-            <p className="text-xs text-text-secondary">
-              Centralized light-mode CSS tokens, Inter &amp; Noto Sans SC typography, and shadcn/ui
-              primitives.
-            </p>
-          </div>
+        <CardContent className="grid gap-4 pt-2 md:grid-cols-3">
+          {workspaceCards.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="group flex flex-col justify-between gap-4 rounded-lg border border-border bg-surface-muted p-5 transition-colors hover:border-primary/40 hover:bg-primary-light/30"
+              >
+                <div className="flex flex-col gap-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="flex size-9 items-center justify-center rounded-md bg-surface text-primary shadow-xs">
+                      <Icon className="size-4" aria-hidden="true" />
+                    </span>
+                    <Badge variant="neutral">{item.badge}</Badge>
+                  </div>
+                  <div>
+                    <h2 className="hids-h3 text-text-primary group-hover:text-primary">
+                      {item.role}
+                    </h2>
+                    <p className="mt-1.5 hids-body-sm text-text-secondary">{item.description}</p>
+                  </div>
+                </div>
 
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
-              <Layers className="size-4 text-primary" aria-hidden="true" />
-              <span>Modular Structure</span>
-            </div>
-            <p className="text-xs text-text-secondary">
-              Prepared workspace directories for shared shell, L1–L5 modules, services, mocks, and
-              tests.
-            </p>
-          </div>
-
-          <div className="rounded-lg border border-border bg-surface-muted p-4">
-            <div className="mb-2 flex items-center gap-2 text-sm font-medium text-text-primary">
-              <ShieldCheck className="size-4 text-ai-accent" aria-hidden="true" />
-              <span>Scope Guardrails</span>
-            </div>
-            <p className="text-xs text-text-secondary">
-              Starter shell only. Business workspaces and mock data begin in Milestones 1 and 2.
-            </p>
-          </div>
+                <div className="flex items-center gap-1.5 text-xs font-medium text-primary">
+                  <span>Enter {item.role}</span>
+                  <ArrowRightIcon className="size-3.5" aria-hidden="true" />
+                </div>
+              </Link>
+            );
+          })}
         </CardContent>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border px-4 pt-4">
-          <span className="text-xs text-text-muted">
-            Next milestone: Milestone 1 — Design System &amp; Shared Application Shell
+        <CardFooter className="flex flex-wrap items-center justify-between gap-3">
+          <span className="hids-caption text-text-muted">
+            Demo environment · Switch roles anytime from the global header
           </span>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled
-            title="Available from Milestone 1"
+          <Link
+            href="/design-system"
+            className="inline-flex h-9 items-center gap-2 rounded-md border border-border-strong bg-surface px-3.5 text-sm font-medium text-text-primary shadow-xs transition-colors hover:bg-surface-muted"
           >
-            Workspaces Coming in Milestone 1
-          </Button>
-        </div>
+            <PaletteIcon className="size-4" aria-hidden="true" />
+            <span>Open Design System Preview</span>
+          </Link>
+        </CardFooter>
       </Card>
     </main>
   );

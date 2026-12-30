@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 0 (`Repository Inspection & Project Initialization`) — starter foundation, design system tokens, documentation baseline, and verification scripts.
+> **Current Status:** Stage 2 (`Application Shell & Role-based Navigation`) — shared Header, collapsible Sidebar, Demo Role Switcher, Notification Center, Breadcrumb, Global AI Assistant Drawer, and 30 preview routes across `/employee/*`, `/hr/*`, and `/executive/*` (plus `/design-system`).
 
 ## Product Overview
 
