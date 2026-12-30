@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { CandidateManagementView } from "@/modules/recruitment/candidate-management-view";
 
 export default function HrRecruitmentCandidatesPage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/recruitment/candidates" />;
+  return <CandidateManagementView />;
 }
