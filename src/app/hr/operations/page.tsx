@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { HrOperationsView } from "@/modules/hr-operations/hr-operations-view";
 
 export default function HrOperationsPage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/operations" />;
+  return <HrOperationsView />;
 }

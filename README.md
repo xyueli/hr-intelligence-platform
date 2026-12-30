@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 2 (`Mock Data, Types & Service Layer`) — strict TypeScript domain types, seeded 500-employee synthetic dataset, shared reactive demo store, typed L1–L5/Task/Knowledge/Assistant services, deterministic KPI/funnel calculators, and formatters.
+> **Current Status:** Milestone 3 (`HR Workspace`) — interactive L1–L5 HR modules across all 14 `/hr/*` routes (HR Overview, Employee Directory, 6-page Recruitment Suite, HR Operations, Talent Management, HR Analytics, Task Center, Knowledge Base, Settings).
 
 ## Product Overview
 

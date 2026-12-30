@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { TaskCenterView } from "@/modules/hr-operations/task-center-view";
 
 export default function HrTasksPage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/tasks" />;
+  return <TaskCenterView />;
 }

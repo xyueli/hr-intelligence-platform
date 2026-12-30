@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { EmployeeDirectoryView } from "@/modules/employee-management/employee-directory-view";
 
 export default function HrEmployeesPage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/employees" />;
+  return <EmployeeDirectoryView />;
 }

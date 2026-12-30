@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { KnowledgeBaseView } from "@/modules/hr-operations/knowledge-base-view";
 
 export default function HrKnowledgePage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/knowledge" />;
+  return <KnowledgeBaseView />;
 }

@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { TalentManagementView } from "@/modules/talent-management/talent-management-view";
 
 export default function HrTalentPage() {
-  return <WorkspacePreviewPage role="hr" route="/hr/talent" />;
+  return <TalentManagementView />;
 }
