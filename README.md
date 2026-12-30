@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Stage 2 (`Application Shell & Role-based Navigation`) — shared Header, collapsible Sidebar, Demo Role Switcher, Notification Center, Breadcrumb, Global AI Assistant Drawer, and 30 preview routes across `/employee/*`, `/hr/*`, and `/executive/*` (plus `/design-system`).
+> **Current Status:** Milestone 2 (`Mock Data, Types & Service Layer`) — strict TypeScript domain types, seeded 500-employee synthetic dataset, shared reactive demo store, typed L1–L5/Task/Knowledge/Assistant services, deterministic KPI/funnel calculators, and formatters.
 
 ## Product Overview
 
