@@ -2,9 +2,9 @@
 
 | Milestone       | Focus                                                     | Status             |
 | --------------- | --------------------------------------------------------- | ------------------ |
-| **Milestone 0** | Repository Inspection & Project Initialization            | `READY FOR REVIEW` |
-| **Milestone 1** | Design System (HIDS V1.0) & Shared Application Shell      | `READY FOR REVIEW` |
-| **Milestone 2** | Mock Data, Types & Service Layer                          | `NOT STARTED`      |
+| **Milestone 0** | Repository Inspection & Project Initialization            | `ACCEPTED`         |
+| **Milestone 1** | Design System (HIDS V1.0) & Shared Application Shell      | `ACCEPTED`         |
+| **Milestone 2** | Mock Data, Types & Service Layer                          | `READY FOR REVIEW` |
 | **Milestone 3** | HR Workspace (L1–L5 modules, Task Center, Knowledge Base) | `NOT STARTED`      |
 | **Milestone 4** | Employee Portal                                           | `NOT STARTED`      |
 | **Milestone 5** | Executive Dashboard (Aggregate-First)                     | `NOT STARTED`      |
