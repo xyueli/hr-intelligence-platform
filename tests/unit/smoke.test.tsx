@@ -5,12 +5,12 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-describe("Stage 1 platform baseline", () => {
+describe("Stage 2 platform baseline", () => {
   it("merges Tailwind classes via cn helper", () => {
     expect(cn("px-2 py-1", "px-4")).toBe("py-1 px-4");
   });
 
-  it("renders starter page with HIDS badge and Design System link", () => {
+  it("renders starter page with links to all three workspaces and design system", () => {
     render(<Home />);
 
     expect(
@@ -19,7 +19,16 @@ describe("Stage 1 platform baseline", () => {
         name: "HR Intelligence — Unified AI HR Platform",
       })
     ).toBeInTheDocument();
-    expect(screen.getByText("Stage 1 — Design System Ready")).toBeInTheDocument();
+    expect(screen.getByText("Stage 2 — Application Shell Ready")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Employee Portal/i })).toHaveAttribute(
+      "href",
+      "/employee"
+    );
+    expect(screen.getByRole("link", { name: /HR Workspace/i })).toHaveAttribute("href", "/hr");
+    expect(screen.getByRole("link", { name: /Executive Dashboard/i })).toHaveAttribute(
+      "href",
+      "/executive"
+    );
     expect(screen.getByRole("link", { name: /Open Design System Preview/i })).toHaveAttribute(
       "href",
       "/design-system"

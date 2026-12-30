@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Stage 1 (`HIDS Design System V1.0`) — centralized design tokens, base UI component kit, and interactive `/design-system` preview (no business pages or mock data yet).
+> **Current Status:** Stage 2 (`Application Shell & Role-based Navigation`) — shared Header, collapsible Sidebar, Demo Role Switcher, Notification Center, Breadcrumb, Global AI Assistant Drawer, and 30 preview routes across `/employee/*`, `/hr/*`, and `/executive/*` (plus `/design-system`).
 
 ## Product Overview
 
