@@ -19,7 +19,7 @@ describe("Stage 2 platform baseline", () => {
         name: "HR Intelligence — Unified AI HR Platform",
       })
     ).toBeInTheDocument();
-    expect(screen.getByText("Stage 2 — Application Shell Ready")).toBeInTheDocument();
+    expect(screen.getByText("Interactive Platform Demo · 30 Routes")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Employee Portal/i })).toHaveAttribute(
       "href",
       "/employee"

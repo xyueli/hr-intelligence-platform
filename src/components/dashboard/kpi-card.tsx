@@ -61,8 +61,10 @@ function KpiCard({
         )}
       </div>
 
-      <div className="mt-2 flex items-baseline justify-between gap-3">
-        <span className="hids-display hids-numeric text-text-primary">{value}</span>
+      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-2">
+        <span className="hids-display hids-numeric whitespace-nowrap text-text-primary">
+          {value}
+        </span>
         {trend && TrendIcon && (
           <Badge variant={trendBadgeVariantMap[trend.direction]}>
             <TrendIcon aria-hidden="true" />

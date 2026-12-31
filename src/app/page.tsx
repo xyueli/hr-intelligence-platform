@@ -43,16 +43,16 @@ export default function Home() {
       <Card>
         <CardHeader className="gap-3 border-b border-border pb-6">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary">Stage 2 — Application Shell Ready</Badge>
+            <Badge variant="secondary">Interactive Platform Demo · 30 Routes</Badge>
             <Badge variant="outline">HIDS V1.0</Badge>
           </div>
           <CardTitle>
             <h1 className="hids-h1 text-text-primary">HR Intelligence — Unified AI HR Platform</h1>
           </CardTitle>
           <CardDescription>
-            Select one of the three role-based demo workspaces below to explore the shared
-            application shell, navigation menus, role switcher, notifications, and contextual AI
-            Assistant drawer.
+            Select one of the three role-based demo workspaces below to explore Employee
+            Self-Service, HR Operations (L1–L5), Aggregate-First Executive Analytics, and the
+            Contextual AI Assistant.
           </CardDescription>
         </CardHeader>
 
