@@ -69,3 +69,47 @@ export interface PlanningScenarioProjection {
   estimatedMonthsToTarget: number;
   isDemoScenario: true;
 }
+
+export interface PerformanceDistributionItem {
+  band: "Exceeds" | "Meets" | "Developing";
+  count: number;
+  sharePct: number;
+}
+
+export interface SkillCoverageAggregate {
+  skill: string;
+  employeeCount: number;
+  coveragePct: number;
+}
+
+export interface CourseAdoptionAggregate {
+  totalCourses: number;
+  completedCourses: number;
+  inProgressCourses: number;
+  avgCompletionPct: number;
+}
+
+export interface TalentSkillsAggregate {
+  totalEmployees: number;
+  performanceBands: PerformanceDistributionItem[];
+  topSkills: SkillCoverageAggregate[];
+  courseAdoption: CourseAdoptionAggregate;
+  dataClassification: "Aggregate-Only · No Individual Ratings";
+}
+
+export interface TenureDistributionBand {
+  band: "< 1 yr" | "1–3 yrs" | "3–5 yrs" | "5+ yrs";
+  count: number;
+  sharePct: number;
+}
+
+export interface CultureEngagementAggregate {
+  totalEmployees: number;
+  avgEngagementScore: number;
+  avgAttritionPct: number;
+  tenureBands: TenureDistributionBand[];
+  pendingLeaveCount: number;
+  approvedLeaveDays: number;
+  departmentPulse: DepartmentWorkforceSummary[];
+  dataClassification: "Aggregate-Only · No Individual PII";
+}
