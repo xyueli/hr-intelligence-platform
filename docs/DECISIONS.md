@@ -27,3 +27,24 @@
 - **Context:** Next.js 16 Turbopack's default child-process loader IPC (`connect 127.0.0.1`) hit `EPERM` in restricted macOS environments when processing `globals.css`.
 - **Decision:** Configured `experimental.turbopackPluginRuntimeStrategy: "workerThreads"` in `next.config.ts`.
 - **Impact:** `next build` and `next dev` process Tailwind v4 CSS cleanly via worker threads without loopback child-process sockets.
+
+## ADR-005: `React.useSyncExternalStore` for Cached Next.js Route Reactivity
+
+- **Date:** 2026-12-31 (Milestone 4)
+- **Context:** With `cacheComponents: true` enabled in Next.js 16, off-screen cached route segments are paused via `<Activity>` and clean up `useEffect` subscriptions while another workspace mutates `demo-store`.
+- **Decision:** Added a monotonic `storeRevision` counter in `src/mocks/demo-store.ts` (`operationsService.getRevision`) and updated `useDemoRevision()` to use `React.useSyncExternalStore`.
+- **Impact:** Returning to any previously visited route synchronously detects missed store updates and renders current cross-workspace state without stale UI.
+
+## ADR-006: Aggregate-First Service Isolation for Executive Dashboard
+
+- **Date:** 2026-12-31 (Milestone 5)
+- **Context:** Executive Dashboard views must never expose individual employee salaries, payslips, personal leave notes, or candidate PII.
+- **Decision:** Added dedicated aggregate contracts (`getTalentAndSkillsAggregate`, `getCultureAndEngagementAggregate`) in `analyticsService` and prohibited importing `employeeService` or `recruitmentService` in `src/modules/executive-dashboard/*`.
+- **Impact:** Enforces strict PII separation at both service and UI layers while deriving all metrics from the shared synthetic dataset.
+
+## ADR-007: Vitest Cross-Journey E2E Suite Paired with Browser Subagent Verification
+
+- **Date:** 2026-12-31 (Milestone 7)
+- **Context:** Milestone 7 requires automated `test:e2e` coverage for Journeys A–E alongside real browser verification without bloating repository dependencies with duplicate browser binaries.
+- **Decision:** Added `tests/e2e/journeys.test.tsx` (`pnpm test:e2e`) exercising Journeys A–E across rendered workspace modules, paired with live Chrome verification at `1440x900` and `390x844`.
+- **Impact:** Keeps CI fast and dependency-light while validating full end-to-end journeys in both headless DOM tests and real Chrome rendering.

@@ -1,6 +1,6 @@
 # 03 — Product Sitemap & Route Inventory
 
-> Note: Routes are planned in Milestone 0 and implemented progressively across Milestones 1–6.
+> Note: Complete route inventory planned in Milestone 0 and implemented interactively across Milestones 1–6 (plus `/` entry and `/design-system` HIDS preview).
 
 ## Employee Portal (`/employee/*`)
 
