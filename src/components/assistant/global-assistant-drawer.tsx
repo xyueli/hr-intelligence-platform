@@ -14,6 +14,8 @@ import {
 } from "@/components/ui/drawer";
 import { Input } from "@/components/ui/input";
 import { ROLE_CONFIGS, getRouteMeta, type WorkspaceRole } from "@/config/navigation";
+import { useDemoRevision } from "@/hooks/use-demo-store";
+import { assistantService } from "@/services";
 
 interface AssistantMessage {
   id: string;
@@ -48,10 +50,15 @@ function buildDemoReply(prompt: string, role: WorkspaceRole, title: string, path
   if (role === "executive") {
     return `[Demo Preview · Aggregate-First] Received "${prompt}" for ${title} (${path}). Responses in ${roleConfig.label} stay strictly at aggregate departmental level without exposing individual PII, payslips, or candidate records.`;
   }
-  if (role === "hr") {
-    return `[Demo Preview · HR Operational Scope] Context locked to ${title} (${path}). Live mock data and workflow automation for this module will connect in Milestones 2–6 while keeping human approvals explicit.`;
-  }
-  return `[Demo Preview · Employee Self-Service] Context locked to ${title} (${path}). Employee Assistant helps summarize personal policies and draft requests without modifying records autonomously.`;
+  const response = assistantService.askAssistant(
+    {
+      role,
+      route: path,
+      pageTitle: title,
+    },
+    prompt
+  );
+  return `${response.answer} (Sources: ${response.sources.join(", ")})`;
 }
 
 export function GlobalAssistantDrawer({
@@ -60,6 +67,7 @@ export function GlobalAssistantDrawer({
   role,
   pathname,
 }: GlobalAssistantDrawerProps) {
+  useDemoRevision();
   const roleConfig = ROLE_CONFIGS[role];
   const routeMeta = getRouteMeta(pathname, role);
   const contextKey = `${role}:${routeMeta.path}`;
