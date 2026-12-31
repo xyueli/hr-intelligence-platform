@@ -3,6 +3,8 @@ import { DEMO_ANCHOR_DATE, DEPARTMENT_BUDGETS_USD, type DemoStoreState } from "@
 import {
   DEPARTMENTS,
   type Application,
+  type Course,
+  type CultureEngagementAggregate,
   type DepartmentName,
   type DepartmentWorkforceSummary,
   type Employee,
@@ -10,11 +12,15 @@ import {
   type Interview,
   type JobRequisition,
   type LaborCostAggregate,
+  type LeaveRequest,
   type Offer,
+  type PerformanceDistributionItem,
   type PlanningScenarioInput,
   type PlanningScenarioProjection,
   type RecruitmentFunnelStageCount,
   type RecruitmentFunnelSummary,
+  type TalentSkillsAggregate,
+  type TenureDistributionBand,
 } from "@/types";
 
 function roundOneDecimal(value: number): number {
@@ -267,5 +273,141 @@ export function calculatePlanningScenario(
     estimatedAnnualBudgetDeltaUsd,
     estimatedMonthsToTarget,
     isDemoScenario: true,
+  };
+}
+
+export function calculateTalentSkillsAggregate(
+  employees: Employee[],
+  courses: Course[],
+  department?: DepartmentName | "All"
+): TalentSkillsAggregate {
+  const cohort =
+    department && department !== "All"
+      ? employees.filter((e) => e.department === department)
+      : employees;
+  const totalEmployees = cohort.length;
+
+  const bandOrder: PerformanceDistributionItem["band"][] = ["Exceeds", "Meets", "Developing"];
+  const performanceBands: PerformanceDistributionItem[] = bandOrder.map((band) => {
+    const count = cohort.filter((e) => e.performanceBand === band).length;
+    return {
+      band,
+      count,
+      sharePct: totalEmployees > 0 ? roundOneDecimal((count / totalEmployees) * 100) : 0,
+    };
+  });
+
+  const skillMap = new Map<string, number>();
+  for (const emp of cohort) {
+    for (const skill of emp.skills) {
+      skillMap.set(skill, (skillMap.get(skill) ?? 0) + 1);
+    }
+  }
+
+  const topSkills = [...skillMap.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, 8)
+    .map(([skill, employeeCount]) => ({
+      skill,
+      employeeCount,
+      coveragePct: totalEmployees > 0 ? roundOneDecimal((employeeCount / totalEmployees) * 100) : 0,
+    }));
+
+  const completedCourses = courses.filter((c) => c.enrollmentStatus === "Completed").length;
+  const inProgressCourses = courses.filter((c) => c.enrollmentStatus === "In Progress").length;
+  const avgCompletionPct =
+    courses.length > 0
+      ? Math.round(courses.reduce((sum, c) => sum + c.progressPercent, 0) / courses.length)
+      : 0;
+
+  return {
+    totalEmployees,
+    performanceBands,
+    topSkills,
+    courseAdoption: {
+      totalCourses: courses.length,
+      completedCourses,
+      inProgressCourses,
+      avgCompletionPct,
+    },
+    dataClassification: "Aggregate-Only · No Individual Ratings",
+  };
+}
+
+export function calculateCultureEngagementAggregate(
+  employees: Employee[],
+  jobs: JobRequisition[],
+  leaveRequests: LeaveRequest[],
+  department?: DepartmentName | "All",
+  anchorDate = DEMO_ANCHOR_DATE
+): CultureEngagementAggregate {
+  const cohort =
+    department && department !== "All"
+      ? employees.filter((e) => e.department === department)
+      : employees;
+  const totalEmployees = cohort.length;
+
+  const avgEngagementScore =
+    totalEmployees > 0
+      ? roundOneDecimal(cohort.reduce((sum, emp) => sum + emp.engagementScore, 0) / totalEmployees)
+      : 0;
+
+  const offboardingOrExited = cohort.filter(
+    (e) => e.status === "Offboarding" || e.status === "Exited"
+  ).length;
+  const avgAttritionPct =
+    totalEmployees > 0 ? roundOneDecimal((offboardingOrExited / totalEmployees) * 100) : 0;
+
+  const anchor = new Date(`${anchorDate}T00:00:00Z`);
+  const counts: Record<TenureDistributionBand["band"], number> = {
+    "< 1 yr": 0,
+    "1–3 yrs": 0,
+    "3–5 yrs": 0,
+    "5+ yrs": 0,
+  };
+
+  for (const emp of cohort) {
+    const years =
+      Math.max(0, differenceInDays(anchor, new Date(`${emp.hireDate}T00:00:00Z`))) / 365.25;
+    if (years < 1) counts["< 1 yr"] += 1;
+    else if (years < 3) counts["1–3 yrs"] += 1;
+    else if (years < 5) counts["3–5 yrs"] += 1;
+    else counts["5+ yrs"] += 1;
+  }
+
+  const tenureBands: TenureDistributionBand[] = (
+    ["< 1 yr", "1–3 yrs", "3–5 yrs", "5+ yrs"] as const
+  ).map((band) => ({
+    band,
+    count: counts[band],
+    sharePct: totalEmployees > 0 ? roundOneDecimal((counts[band] / totalEmployees) * 100) : 0,
+  }));
+
+  const scopedLeaves =
+    department && department !== "All"
+      ? leaveRequests.filter((r) => r.department === department)
+      : leaveRequests;
+  const pendingLeaveCount = scopedLeaves.filter(
+    (r) => r.status === "Pending" || r.status === "In Review"
+  ).length;
+  const approvedLeaveDays = scopedLeaves
+    .filter((r) => r.status === "Approved")
+    .reduce((sum, r) => sum + r.days, 0);
+
+  const allPulse = calculateDepartmentWorkforceSummaries(employees, jobs, anchorDate);
+  const departmentPulse =
+    department && department !== "All"
+      ? allPulse.filter((d) => d.department === department)
+      : allPulse;
+
+  return {
+    totalEmployees,
+    avgEngagementScore,
+    avgAttritionPct,
+    tenureBands,
+    pendingLeaveCount,
+    approvedLeaveDays,
+    departmentPulse,
+    dataClassification: "Aggregate-Only · No Individual PII",
   };
 }

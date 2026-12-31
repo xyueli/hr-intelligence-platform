@@ -46,10 +46,6 @@ function buildContextualGreeting(
 }
 
 function buildDemoReply(prompt: string, role: WorkspaceRole, title: string, path: string): string {
-  const roleConfig = ROLE_CONFIGS[role];
-  if (role === "executive") {
-    return `[Demo Preview · Aggregate-First] Received "${prompt}" for ${title} (${path}). Responses in ${roleConfig.label} stay strictly at aggregate departmental level without exposing individual PII, payslips, or candidate records.`;
-  }
   const response = assistantService.askAssistant(
     {
       role,
@@ -58,7 +54,11 @@ function buildDemoReply(prompt: string, role: WorkspaceRole, title: string, path
     },
     prompt
   );
-  return `${response.answer} (Sources: ${response.sources.join(", ")})`;
+  const answerText =
+    role === "executive"
+      ? response.answer.replace("[Demo AI · Aggregate-First]", "[Demo Preview · Aggregate-First]")
+      : response.answer;
+  return `${answerText} (Sources: ${response.sources.join(", ")})`;
 }
 
 export function GlobalAssistantDrawer({

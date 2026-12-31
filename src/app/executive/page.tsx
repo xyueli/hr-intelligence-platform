@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { ExecutiveOverviewView } from "@/modules/executive-dashboard/executive-overview-view";
 
 export default function ExecutiveOverviewPage() {
-  return <WorkspacePreviewPage role="executive" route="/executive" />;
+  return <ExecutiveOverviewView />;
 }

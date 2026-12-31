@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { LaborCostView } from "@/modules/executive-dashboard/labor-cost-view";
 
 export default function ExecutiveCostsPage() {
-  return <WorkspacePreviewPage role="executive" route="/executive/costs" />;
+  return <LaborCostView />;
 }

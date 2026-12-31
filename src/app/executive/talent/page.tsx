@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { TalentSkillsView } from "@/modules/executive-dashboard/talent-skills-view";
 
 export default function ExecutiveTalentPage() {
-  return <WorkspacePreviewPage role="executive" route="/executive/talent" />;
+  return <TalentSkillsView />;
 }

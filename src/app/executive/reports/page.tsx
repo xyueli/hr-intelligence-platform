@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { ExecutiveReportsView } from "@/modules/executive-dashboard/executive-reports-view";
 
 export default function ExecutiveReportsPage() {
-  return <WorkspacePreviewPage role="executive" route="/executive/reports" />;
+  return <ExecutiveReportsView />;
 }

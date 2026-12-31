@@ -1,12 +1,15 @@
 import {
+  calculateCultureEngagementAggregate,
   calculateDepartmentWorkforceSummaries,
   calculateExecutiveOverview,
   calculateLaborCostAggregates,
   calculatePlanningScenario,
   calculateRecruitmentFunnel,
+  calculateTalentSkillsAggregate,
 } from "@/lib/analytics-calculators";
 import { getDemoState, subscribeDemoStore } from "@/mocks/demo-store";
 import type {
+  CultureEngagementAggregate,
   DepartmentName,
   DepartmentWorkforceSummary,
   ExecutiveOverviewMetrics,
@@ -14,6 +17,7 @@ import type {
   PlanningScenarioInput,
   PlanningScenarioProjection,
   RecruitmentFunnelSummary,
+  TalentSkillsAggregate,
 } from "@/types";
 
 /**
@@ -58,5 +62,22 @@ export const analyticsService = {
       0
     );
     return calculatePlanningScenario(overview.totalHeadcount, totalCurrentSpend, input);
+  },
+
+  getTalentAndSkillsAggregate(department?: DepartmentName | "All"): TalentSkillsAggregate {
+    const state = getDemoState();
+    return calculateTalentSkillsAggregate(state.employees, state.courses, department);
+  },
+
+  getCultureAndEngagementAggregate(
+    department?: DepartmentName | "All"
+  ): CultureEngagementAggregate {
+    const state = getDemoState();
+    return calculateCultureEngagementAggregate(
+      state.employees,
+      state.jobs,
+      state.leaveRequests,
+      department
+    );
   },
 };
