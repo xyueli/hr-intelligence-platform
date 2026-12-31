@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 4 (`Employee Portal`) — interactive employee self-service across all 8 `/employee/*` routes (Home, My Profile, Leave & Attendance, Payroll & Benefits, HR Services, Learning & Development, My Requests, Company Knowledge) alongside HR Workspace (`/hr/*`).
+> **Current Status:** Milestone 5 (`Executive Dashboard`) — all three role workspaces (Employee Portal `/employee/*`, HR Workspace `/hr/*`, and Aggregate-First Executive Dashboard `/executive/*`) are interactively implemented across 30 routes.
 
 ## Product Overview
 
