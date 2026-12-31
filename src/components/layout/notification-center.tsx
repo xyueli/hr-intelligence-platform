@@ -5,7 +5,9 @@ import { BellIcon, CheckCheckIcon, InfoIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { type WorkspaceRole } from "@/config/navigation";
+import { useDemoRevision } from "@/hooks/use-demo-store";
 import { cn } from "@/lib/utils";
+import { employeeService, operationsService, taskService } from "@/services";
 
 interface DemoNotification {
   id: string;
@@ -13,33 +15,33 @@ interface DemoNotification {
   title: string;
   summary: string;
   time: string;
-  read: boolean;
+  defaultRead: boolean;
 }
 
-const INITIAL_NOTIFICATIONS: DemoNotification[] = [
+const BASE_NOTIFICATIONS: DemoNotification[] = [
   {
     id: "notif-1",
     role: "all",
     title: "Shell Preview Active",
     summary: "Role switcher, breadcrumb, and AI Assistant context are active across all routes.",
     time: "Just now",
-    read: false,
+    defaultRead: false,
   },
   {
     id: "notif-2",
     role: "hr",
     title: "L2 Recruitment Suite Ready",
-    summary: "Six recruitment pages are wired in the HR navigation tree for Milestone 3.",
+    summary: "Six recruitment pages are wired in the HR navigation tree.",
     time: "10m ago",
-    read: false,
+    defaultRead: false,
   },
   {
     id: "notif-3",
     role: "employee",
-    title: "Employee Portal Preview",
-    summary: "Requests and Leave pages are mapped cleanly with single-owner navigation.",
+    title: "Employee Portal Active",
+    summary: "Leave, Payroll, Services, and My Requests sync directly with HR Task Center.",
     time: "25m ago",
-    read: false,
+    defaultRead: false,
   },
   {
     id: "notif-4",
@@ -47,20 +49,98 @@ const INITIAL_NOTIFICATIONS: DemoNotification[] = [
     title: "Aggregate-First Guardrail",
     summary: "Executive views exclude personal employee PII and payslips by policy.",
     time: "1h ago",
-    read: true,
+    defaultRead: true,
   },
 ];
 
 export function NotificationCenter({ role }: { role: WorkspaceRole }) {
+  useDemoRevision();
   const [open, setOpen] = React.useState(false);
-  const [notifications, setNotifications] =
-    React.useState<DemoNotification[]>(INITIAL_NOTIFICATIONS);
+  const [readOverrides, setReadOverrides] = React.useState<Record<string, boolean>>({});
   const containerRef = React.useRef<HTMLDivElement>(null);
 
-  const visibleItems = React.useMemo(
-    () => notifications.filter((item) => item.role === "all" || item.role === role),
-    [notifications, role]
-  );
+  const dynamicItems: DemoNotification[] = [];
+  const currentEmp = employeeService.getCurrentEmployee();
+  const leaves = employeeService.listLeaveRequests(currentEmp.id);
+  const services = employeeService.listHrServiceRequests(currentEmp.id);
+  const pendingTasks = taskService.listTasks({ status: "Pending" });
+  const onboardingHandoffs = operationsService
+    .listOnboardingRecords()
+    .filter((r) => r.isDemoHandoff && r.id !== "ONB-901");
+
+  for (const lr of leaves) {
+    if (lr.id !== "LR-801" && lr.id !== "LR-802") {
+      dynamicItems.push({
+        id: `dyn-emp-leave-${lr.id}-${lr.status}`,
+        role: "employee",
+        title: `Leave Request ${lr.id}: ${lr.status}`,
+        summary: `${lr.leaveType} leave (${lr.days}d) is currently ${lr.status}.`,
+        time: "Live",
+        defaultRead: false,
+      });
+    } else if (lr.id === "LR-801" && lr.status !== "Pending") {
+      dynamicItems.push({
+        id: `dyn-emp-leave-${lr.id}-${lr.status}`,
+        role: "employee",
+        title: `Leave Request ${lr.id} ${lr.status}`,
+        summary: lr.reviewerNote ?? `HR marked your request as ${lr.status}.`,
+        time: "Live",
+        defaultRead: false,
+      });
+    }
+  }
+
+  for (const sr of services) {
+    if (sr.id !== "SR-851" && sr.id !== "SR-852") {
+      dynamicItems.push({
+        id: `dyn-emp-sr-${sr.id}-${sr.status}`,
+        role: "employee",
+        title: `HR Service ${sr.id}: ${sr.status}`,
+        summary: `${sr.subject} (${sr.category}).`,
+        time: "Live",
+        defaultRead: false,
+      });
+    }
+  }
+
+  for (const task of pendingTasks) {
+    if (task.id !== "TASK-901" && task.id !== "TASK-903") {
+      dynamicItems.push({
+        id: `dyn-hr-task-${task.id}`,
+        role: "hr",
+        title: `New Task (${task.id})`,
+        summary: task.title,
+        time: "Live",
+        defaultRead: false,
+      });
+    }
+  }
+
+  for (const onb of onboardingHandoffs) {
+    dynamicItems.push({
+      id: `dyn-hr-onb-${onb.id}`,
+      role: "hr",
+      title: `Onboarding Handoff ${onb.id}`,
+      summary: `${onb.employeeName} (${onb.roleTitle}) transferred from ${onb.sourceOfferId ?? "Offer"}.`,
+      time: "Live",
+      defaultRead: false,
+    });
+    dynamicItems.push({
+      id: `dyn-exec-onb-${onb.id}`,
+      role: "executive",
+      title: "Offer-to-Onboarding Handoff Recorded",
+      summary: `${onb.department} accepted offer transitioned to onboarding cohort (aggregate count updated).`,
+      time: "Live",
+      defaultRead: false,
+    });
+  }
+
+  const visibleItems = [...dynamicItems, ...BASE_NOTIFICATIONS]
+    .filter((item) => item.role === "all" || item.role === role)
+    .map((item) => ({
+      ...item,
+      read: readOverrides[item.id] ?? item.defaultRead,
+    }));
 
   const unreadCount = visibleItems.filter((item) => !item.read).length;
 
@@ -83,17 +163,20 @@ export function NotificationCenter({ role }: { role: WorkspaceRole }) {
   }, [open]);
 
   const markAllRead = () => {
-    setNotifications((prev) =>
-      prev.map((item) =>
-        item.role === "all" || item.role === role ? { ...item, read: true } : item
-      )
-    );
+    setReadOverrides((prev) => {
+      const next = { ...prev };
+      for (const item of visibleItems) {
+        next[item.id] = true;
+      }
+      return next;
+    });
   };
 
-  const toggleItemRead = (id: string) => {
-    setNotifications((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, read: !item.read } : item))
-    );
+  const toggleItemRead = (id: string, currentRead: boolean) => {
+    setReadOverrides((prev) => ({
+      ...prev,
+      [id]: !currentRead,
+    }));
   };
 
   return (
@@ -127,13 +210,13 @@ export function NotificationCenter({ role }: { role: WorkspaceRole }) {
           <div className="flex items-center justify-between border-b border-border px-4 py-3">
             <div className="flex items-center gap-2">
               <span className="text-sm font-semibold text-text-primary">Notifications</span>
-              <Badge variant="neutral">Demo</Badge>
+              <Badge variant="neutral">Live Demo</Badge>
             </div>
             <button
               type="button"
               onClick={markAllRead}
               disabled={unreadCount === 0}
-              className="inline-flex items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary-hover disabled:cursor-not-allowed disabled:text-text-muted cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-primary transition-colors hover:text-primary-hover disabled:cursor-not-allowed disabled:text-text-muted"
             >
               <CheckCheckIcon className="size-3.5" aria-hidden="true" />
               <span>Mark all read</span>
@@ -145,9 +228,9 @@ export function NotificationCenter({ role }: { role: WorkspaceRole }) {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => toggleItemRead(item.id)}
+                onClick={() => toggleItemRead(item.id, item.read)}
                 className={cn(
-                  "flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-muted cursor-pointer",
+                  "flex w-full cursor-pointer items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-surface-muted",
                   !item.read && "bg-primary-light/35"
                 )}
               >
@@ -173,7 +256,7 @@ export function NotificationCenter({ role }: { role: WorkspaceRole }) {
 
           <div className="flex items-center gap-2 border-t border-border bg-surface-muted px-4 py-2.5 text-[11px] text-text-secondary">
             <InfoIcon className="size-3.5 shrink-0 text-text-muted" aria-hidden="true" />
-            <span>Click any notification to toggle read status (demo state).</span>
+            <span>Cross-workspace actions surface here automatically (demo state).</span>
           </div>
         </div>
       )}

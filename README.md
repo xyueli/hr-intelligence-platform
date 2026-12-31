@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 5 (`Executive Dashboard`) — all three role workspaces (Employee Portal `/employee/*`, HR Workspace `/hr/*`, and Aggregate-First Executive Dashboard `/executive/*`) are interactively implemented across 30 routes.
+> **Current Status:** Milestone 6 (`Global AI Assistant & Cross-Workspace Demo Flows`) — route-aware AI Assistant with RBAC guardrails, modular AI toggle, and live cross-workspace Notification Center across all 30 workspace routes.
 
 ## Product Overview
 

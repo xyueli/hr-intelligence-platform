@@ -92,6 +92,7 @@ const SALARY_BASE_BY_DEPT: Record<DepartmentName, number> = {
 
 export interface DemoStoreState {
   currentEmployeeId: string;
+  aiAssistEnabled: boolean;
   employees: Employee[];
   leaveBalances: Record<string, LeaveBalance>;
   leaveRequests: LeaveRequest[];
@@ -1077,6 +1078,7 @@ export function createInitialDemoState(): DemoStoreState {
 
   return {
     currentEmployeeId: alex.id,
+    aiAssistEnabled: true,
     employees,
     leaveBalances,
     leaveRequests,
