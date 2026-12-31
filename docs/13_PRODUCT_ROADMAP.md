@@ -9,7 +9,7 @@
 | **Milestone 4** | Employee Portal                                           | `ACCEPTED`         |
 | **Milestone 5** | Executive Dashboard (Aggregate-First)                     | `ACCEPTED`         |
 | **Milestone 6** | Global AI Assistant & Cross-Workspace Demo Flows          | `ACCEPTED`         |
-| **Milestone 7** | Final QA, Polish, E2E & Handover                          | `READY FOR REVIEW` |
+| **Milestone 7** | Final QA, Polish, E2E & Handover                          | `ACCEPTED`         |
 
 ## Capability Layer Rollout Order
 
