@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { PeopleCultureView } from "@/modules/executive-dashboard/people-culture-view";
 
 export default function ExecutiveCulturePage() {
-  return <WorkspacePreviewPage role="executive" route="/executive/culture" />;
+  return <PeopleCultureView />;
 }

@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { StrategicPlanningView } from "@/modules/executive-dashboard/strategic-planning-view";
 
 export default function ExecutivePlanningPage() {
-  return <WorkspacePreviewPage role="executive" route="/executive/planning" />;
+  return <StrategicPlanningView />;
 }
