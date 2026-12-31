@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { RotateCcwIcon, SendIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
+import { InfoIcon, RotateCcwIcon, SendIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,12 +15,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { ROLE_CONFIGS, getRouteMeta, type WorkspaceRole } from "@/config/navigation";
 import { useDemoRevision } from "@/hooks/use-demo-store";
-import { assistantService } from "@/services";
+import { assistantService, operationsService } from "@/services";
 
 interface AssistantMessage {
   id: string;
   sender: "assistant" | "user";
   text: string;
+  capabilityType?: "Type A" | "Type B" | "Type C";
+  sources?: string[];
   meta?: string;
 }
 
@@ -40,25 +42,10 @@ function buildContextualGreeting(
   return {
     id: `greeting-${role}-${path}`,
     sender: "assistant",
-    text: `You are viewing "${title}" inside ${roleConfig.label}. Ask a question or pick a suggested action below to preview role-aware assistance.`,
+    text: `You are viewing "${title}" inside ${roleConfig.label}. Ask a question or pick a suggested action below to inspect role-scoped assistance.`,
+    capabilityType: "Type B",
     meta: `Demo Preview · ${roleConfig.accessScope}`,
   };
-}
-
-function buildDemoReply(prompt: string, role: WorkspaceRole, title: string, path: string): string {
-  const response = assistantService.askAssistant(
-    {
-      role,
-      route: path,
-      pageTitle: title,
-    },
-    prompt
-  );
-  const answerText =
-    role === "executive"
-      ? response.answer.replace("[Demo AI · Aggregate-First]", "[Demo Preview · Aggregate-First]")
-      : response.answer;
-  return `${answerText} (Sources: ${response.sources.join(", ")})`;
 }
 
 export function GlobalAssistantDrawer({
@@ -68,6 +55,7 @@ export function GlobalAssistantDrawer({
   pathname,
 }: GlobalAssistantDrawerProps) {
   useDemoRevision();
+  const aiEnabled = operationsService.isAiEnabled();
   const roleConfig = ROLE_CONFIGS[role];
   const routeMeta = getRouteMeta(pathname, role);
   const contextKey = `${role}:${routeMeta.path}`;
@@ -94,12 +82,30 @@ export function GlobalAssistantDrawer({
       sender: "user",
       text: trimmed,
     };
+
+    const response = assistantService.askAssistant(
+      {
+        role,
+        route: routeMeta.path,
+        pageTitle: routeMeta.title,
+      },
+      trimmed
+    );
+
+    const formattedText =
+      role === "executive"
+        ? response.answer.replace("[Demo AI · Aggregate-First]", "[Demo Preview · Aggregate-First]")
+        : response.answer;
+
     const replyMsg: AssistantMessage = {
       id: `assistant-${replySeq}`,
       sender: "assistant",
-      text: buildDemoReply(trimmed, role, routeMeta.title, routeMeta.path),
-      meta: `Demo Preview Response · ${routeMeta.path}`,
+      text: formattedText,
+      capabilityType: response.capabilityType,
+      sources: response.sources,
+      meta: `${response.disclaimer} · ${routeMeta.path}`,
     };
+
     setMessagesByContext((prev) => ({
       ...prev,
       [contextKey]: [...(prev[contextKey] ?? [greeting]), userMsg, replyMsg],
@@ -121,7 +127,9 @@ export function GlobalAssistantDrawer({
               <SparklesIcon className="size-4" aria-hidden="true" />
             </span>
             <DrawerTitle>Global AI Assistant</DrawerTitle>
-            <Badge variant="ai">Demo Preview</Badge>
+            <Badge variant={aiEnabled ? "ai" : "warning"}>
+              {aiEnabled ? "Demo Preview" : "AI Paused"}
+            </Badge>
           </div>
           <DrawerDescription>
             Contextual assistant scoped to your active role and route.
@@ -141,6 +149,16 @@ export function GlobalAssistantDrawer({
           </div>
         </div>
 
+        {!aiEnabled && (
+          <div className="flex items-start gap-2 border-b border-warning/30 bg-warning-surface px-6 py-2.5 text-[11px] text-text-primary">
+            <InfoIcon className="mt-0.5 size-3.5 shrink-0 text-warning" aria-hidden="true" />
+            <span>
+              Modular AI helpers are paused in HR Settings. Core deterministic forms and approvals
+              continue operating normally.
+            </span>
+          </div>
+        )}
+
         {/* Conversation Area */}
         <div className="flex flex-1 flex-col gap-3 overflow-y-auto px-6 py-4">
           {messages.map((msg) => (
@@ -152,7 +170,26 @@ export function GlobalAssistantDrawer({
                   : "mr-auto max-w-[92%] rounded-lg border border-border bg-surface-muted px-3.5 py-2.5 text-xs text-text-primary"
               }
             >
+              {msg.sender === "assistant" && msg.capabilityType && (
+                <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
+                  <Badge variant="outline" className="h-5 px-1.5 text-[10px]">
+                    {msg.capabilityType}
+                  </Badge>
+                  <span className="text-[10px] font-medium text-text-muted">
+                    Simulated Response
+                  </span>
+                </div>
+              )}
               <p className="leading-relaxed">{msg.text}</p>
+              {msg.sources && msg.sources.length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {msg.sources.map((src) => (
+                    <Badge key={src} variant="neutral" className="h-5 px-1.5 text-[10px]">
+                      {src}
+                    </Badge>
+                  ))}
+                </div>
+              )}
               {msg.meta && (
                 <div className="mt-1.5 text-[10px] font-medium text-text-muted">{msg.meta}</div>
               )}
@@ -170,7 +207,7 @@ export function GlobalAssistantDrawer({
                   key={prompt}
                   type="button"
                   onClick={() => sendPrompt(prompt)}
-                  className="rounded-md border border-border bg-surface px-3 py-2 text-left text-xs text-text-primary transition-colors hover:border-ai-accent/40 hover:bg-ai-surface cursor-pointer"
+                  className="cursor-pointer rounded-md border border-border bg-surface px-3 py-2 text-left text-xs text-text-primary transition-colors hover:border-ai-accent/40 hover:bg-ai-surface"
                 >
                   {prompt}
                 </button>
@@ -199,7 +236,7 @@ export function GlobalAssistantDrawer({
             </Button>
           </form>
           <div className="flex w-full items-center justify-between text-[11px] text-text-muted">
-            <span>Deterministic demo preview · No live LLM connected</span>
+            <span>Simulated demo assistant · No external actions</span>
             <button
               type="button"
               onClick={() =>
@@ -208,7 +245,7 @@ export function GlobalAssistantDrawer({
                   [contextKey]: [greeting],
                 }))
               }
-              className="inline-flex items-center gap-1 text-text-secondary hover:text-text-primary cursor-pointer"
+              className="inline-flex cursor-pointer items-center gap-1 text-text-secondary hover:text-text-primary"
             >
               <RotateCcwIcon className="size-3" aria-hidden="true" />
               <span>Reset</span>
