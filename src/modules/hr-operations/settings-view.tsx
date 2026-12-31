@@ -1,16 +1,17 @@
 "use client";
 
-import * as React from "react";
 import { RotateCcwIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatusIndicator } from "@/components/ui/status-indicator";
 import { toast } from "@/components/ui/sonner";
+import { useDemoRevision } from "@/hooks/use-demo-store";
 import { operationsService } from "@/services";
 
 export function SettingsView() {
-  const [aiAssistEnabled, setAiAssistEnabled] = React.useState(true);
+  useDemoRevision();
+  const aiAssistEnabled = operationsService.isAiEnabled();
 
   const handleResetDemo = () => {
     operationsService.resetDemoData();
@@ -102,8 +103,7 @@ export function SettingsView() {
                 size="sm"
                 variant={aiAssistEnabled ? "ai" : "outline"}
                 onClick={() => {
-                  const next = !aiAssistEnabled;
-                  setAiAssistEnabled(next);
+                  const next = operationsService.setAiEnabled(!aiAssistEnabled);
                   toast.info(next ? "Demo AI helpers enabled" : "Demo AI helpers paused", {
                     description: "All deterministic HR workflows remain fully operational.",
                   });

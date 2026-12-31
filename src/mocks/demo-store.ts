@@ -57,6 +57,15 @@ export function resetDemoStore(): DemoStoreState {
   return state;
 }
 
+export function mutateSetAiAssistEnabled(enabled: boolean): boolean {
+  state = {
+    ...state,
+    aiAssistEnabled: enabled,
+  };
+  emitChange();
+  return state.aiAssistEnabled;
+}
+
 function nextSequentialId(prefix: string, existingIds: string[], startOffset = 100): string {
   let max = startOffset;
   for (const id of existingIds) {

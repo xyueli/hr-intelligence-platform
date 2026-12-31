@@ -1,6 +1,7 @@
 import {
   getDemoRevision,
   getDemoState,
+  mutateSetAiAssistEnabled,
   resetDemoStore,
   subscribeDemoStore,
 } from "@/mocks/demo-store";
@@ -12,6 +13,14 @@ export const operationsService = {
 
   resetDemoData() {
     resetDemoStore();
+  },
+
+  isAiEnabled(): boolean {
+    return getDemoState().aiAssistEnabled;
+  },
+
+  setAiEnabled(enabled: boolean): boolean {
+    return mutateSetAiAssistEnabled(enabled);
   },
 
   listOnboardingRecords(): OnboardingRecord[] {
