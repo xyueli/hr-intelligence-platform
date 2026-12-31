@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "vitest run tests/unit",
+    "test:e2e": "vitest run tests/e2e",
     "test:watch": "vitest"
   },
   "dependencies": {
