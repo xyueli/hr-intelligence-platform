@@ -6,7 +6,7 @@
 | **Milestone 1** | Design System (HIDS V1.0) & Shared Application Shell      | `ACCEPTED`         |
 | **Milestone 2** | Mock Data, Types & Service Layer                          | `ACCEPTED`         |
 | **Milestone 3** | HR Workspace (L1–L5 modules, Task Center, Knowledge Base) | `ACCEPTED`         |
-| **Milestone 4** | Employee Portal                                           | `READY FOR REVIEW` |
+| **Milestone 4** | Employee Portal                                           | `ACCEPTED`         |
 | **Milestone 5** | Executive Dashboard (Aggregate-First)                     | `NOT STARTED`      |
 | **Milestone 6** | Global AI Assistant & Cross-Workspace Demo Flows          | `NOT STARTED`      |
 | **Milestone 7** | Final QA, Polish, E2E & Handover                          | `NOT STARTED`      |
