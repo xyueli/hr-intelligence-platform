@@ -1,6 +1,6 @@
 # HR Intelligence — Unified AI HR Platform
 
-> **Current Status:** Milestone 3 (`HR Workspace`) — interactive L1–L5 HR modules across all 14 `/hr/*` routes (HR Overview, Employee Directory, 6-page Recruitment Suite, HR Operations, Talent Management, HR Analytics, Task Center, Knowledge Base, Settings).
+> **Current Status:** Milestone 4 (`Employee Portal`) — interactive employee self-service across all 8 `/employee/*` routes (Home, My Profile, Leave & Attendance, Payroll & Benefits, HR Services, Learning & Development, My Requests, Company Knowledge) alongside HR Workspace (`/hr/*`).
 
 ## Product Overview
 

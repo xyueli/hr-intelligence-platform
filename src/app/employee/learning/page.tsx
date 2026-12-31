@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { LearningDevelopmentView } from "@/modules/employee-portal/learning-development-view";
 
 export default function EmployeeLearningPage() {
-  return <WorkspacePreviewPage role="employee" route="/employee/learning" />;
+  return <LearningDevelopmentView />;
 }

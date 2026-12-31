@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { CompanyKnowledgeView } from "@/modules/employee-portal/company-knowledge-view";
 
 export default function EmployeeKnowledgePage() {
-  return <WorkspacePreviewPage role="employee" route="/employee/knowledge" />;
+  return <CompanyKnowledgeView />;
 }

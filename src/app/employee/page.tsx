@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { EmployeeHomeView } from "@/modules/employee-portal/employee-home-view";
 
 export default function EmployeeHomePage() {
-  return <WorkspacePreviewPage role="employee" route="/employee" />;
+  return <EmployeeHomeView />;
 }

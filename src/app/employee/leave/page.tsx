@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { LeaveAttendanceView } from "@/modules/employee-portal/leave-attendance-view";
 
 export default function EmployeeLeavePage() {
-  return <WorkspacePreviewPage role="employee" route="/employee/leave" />;
+  return <LeaveAttendanceView />;
 }
