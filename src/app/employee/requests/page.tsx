@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { MyRequestsView } from "@/modules/employee-portal/my-requests-view";
 
 export default function EmployeeRequestsPage() {
-  return <WorkspacePreviewPage role="employee" route="/employee/requests" />;
+  return <MyRequestsView />;
 }

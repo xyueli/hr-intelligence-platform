@@ -1,5 +1,5 @@
-import { WorkspacePreviewPage } from "@/components/layout/workspace-preview-page";
+import { PayrollBenefitsView } from "@/modules/employee-portal/payroll-benefits-view";
 
 export default function EmployeePayrollPage() {
-  return <WorkspacePreviewPage role="employee" route="/employee/payroll" />;
+  return <PayrollBenefitsView />;
 }
