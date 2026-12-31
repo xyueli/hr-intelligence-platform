@@ -1,8 +1,14 @@
-import { getDemoState, resetDemoStore, subscribeDemoStore } from "@/mocks/demo-store";
+import {
+  getDemoRevision,
+  getDemoState,
+  resetDemoStore,
+  subscribeDemoStore,
+} from "@/mocks/demo-store";
 import type { OffboardingRecord, OnboardingRecord } from "@/types";
 
 export const operationsService = {
   subscribe: subscribeDemoStore,
+  getRevision: getDemoRevision,
 
   resetDemoData() {
     resetDemoStore();

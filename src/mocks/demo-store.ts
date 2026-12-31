@@ -26,9 +26,11 @@ import type {
 type StoreListener = () => void;
 
 let state: DemoStoreState = createInitialDemoState();
+let storeRevision = 0;
 const listeners = new Set<StoreListener>();
 
 function emitChange() {
+  storeRevision += 1;
   for (const listener of listeners) {
     listener();
   }
@@ -36,6 +38,10 @@ function emitChange() {
 
 export function getDemoState(): DemoStoreState {
   return state;
+}
+
+export function getDemoRevision(): number {
+  return storeRevision;
 }
 
 export function subscribeDemoStore(listener: StoreListener): () => void {

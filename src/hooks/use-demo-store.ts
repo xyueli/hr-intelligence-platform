@@ -3,18 +3,16 @@
 import * as React from "react";
 import { operationsService } from "@/services";
 
+const getServerRevision = () => 0;
+
 /**
  * Subscribes a React client component to shared demo service mutations
- * and triggers a re-render whenever any workspace mutates shared state.
+ * using useSyncExternalStore so cached Next.js route segments stay fresh on re-activation.
  */
 export function useDemoRevision(): number {
-  const [revision, setRevision] = React.useState(0);
-
-  React.useEffect(() => {
-    return operationsService.subscribe(() => {
-      setRevision((prev) => prev + 1);
-    });
-  }, []);
-
-  return revision;
+  return React.useSyncExternalStore(
+    operationsService.subscribe,
+    operationsService.getRevision,
+    getServerRevision
+  );
 }
